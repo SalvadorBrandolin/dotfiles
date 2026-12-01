@@ -298,7 +298,7 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 exec setxkbmap latam
 
 # Wallpaper
-exec_always --no-startup-id feh --bg-fill /home/salvador/dotfiles/wallpaper.jpg
+exec_always --no-startup-id feh --bg-fill /home/salvador/dotfiles/wallpapers/dmc.jpg
 
 # Opacity
 exec picom -b -f
