@@ -3,9 +3,17 @@
 set -e
 
 # ohmyzsh plugins
-mkdir -p $ZSH_CUSTOM/plugins
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting || echo "Already cloned"
-git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions || echo "Already cloned"
+plugins_dir="${ZSH_CUSTOM:?ZSH_CUSTOM is not set}/plugins"
+mkdir -p -- "$plugins_dir"
+
+for plugin in zsh-syntax-highlighting zsh-autosuggestions; do
+    destination="$plugins_dir/$plugin"
+    if [[ -f "$destination/$plugin.plugin.zsh" ]]; then
+        echo "Already installed: $plugin"
+        continue
+    fi
+    git clone "https://github.com/zsh-users/$plugin.git" "$destination"
+done
 
 # xdg ninja
 git clone https://github.com/b3nj5m1n/xdg-ninja.git ~/.local/bin/xdg-ninja

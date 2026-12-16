@@ -2,17 +2,9 @@
 
 set -e
 
-echo -e ${green}
-echo -e "====================================================================="
-echo -e "Installing no root dependencies"
-echo -e "====================================================================="
-echo -e ${normal}
+source "$(dirname -- "$0")/common.sh"
 
-# Install jill.sh (Julia -- TODO: need to change to juliaup?)
-echo -e "${green}Downloading jill.sh...${normal}"
-
-curl -fsSL https://raw.githubusercontent.com/abelsiqueira/jill/main/jill.sh -o "$HOME/.local/bin/jill.sh"
-chmod +x "$HOME/.local/bin/jill.sh"
+print_title "Installing no root dependencies"
 
 # Install kitty
 echo -e "${green}Installing Kitty...${normal}"
@@ -35,16 +27,8 @@ echo -e "${green}Installing Oh-My-Zsh...${normal}"
 export ZSH="$ZDOTDIR/ohmyzsh"
 export RUNZSH=no
 export CHSH=no
+export KEEP_ZSHRC=yes
+
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
-
-# Reboot prompt
-read -r -p "¿Reboot now? [Y/n] " answer
-answer=${answer:-y}
-
-if [[ "$answer" =~ ^[yY]$ ]]; then
-    echo "Rebooting..."
-    sudo reboot
-else
-    echo "No reboot."
-fi
+ask_reboot sudo reboot

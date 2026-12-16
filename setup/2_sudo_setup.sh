@@ -1,64 +1,49 @@
 #!/bin/bash
 
-set -e
+set -euo pipefail
 
-# colors
-green="\e[32m"
-normal="\e[0m"
+if (( EUID == 0 )); then
+    echo "Run this script as a regular user, without sudo." >&2
+    exit 1
+fi
+
+setup_dir=$(cd -- "$(dirname -- "$0")" && pwd)
+
+source "$setup_dir/common.sh"
 
 
-echo -e ${green}
-echo -e "====================================================================="
-echo -e "PPAs"
-echo -e "====================================================================="
-echo -e ${normal}
+
+print_title "PPAs"
 
 # deathsnakes
-add-apt-repository -y ppa:deadsnakes/ppa
+sudo add-apt-repository -y ppa:deadsnakes/ppa
 
-apt update
-apt install -y python3.{10,11,12,13} python3.{10,11,12,13}-venv python3.{10,11,12,13}-dev
+sudo apt-get update
+sudo apt-get install -y python3.{10,11,12,13} python3.{10,11,12,13}-venv python3.{10,11,12,13}-dev
 
 
-echo -e ${green}
-echo -e "====================================================================="
-echo -e "Installing apt dependencies"
-echo -e "====================================================================="
-echo -e ${normal}
+print_title "Installing apt dependencies"
 
 # Little update
-apt update && apt upgrade -y
+sudo apt-get upgrade -y
 
 # Install package manager programs
-xargs apt install -y < /home/$SUDO_USER/dotfiles/setup/requirements.txt
+mapfile -t packages < "$setup_dir/requirements.txt"
+sudo apt-get install -y "${packages[@]}"
 
-# Not apt shit
 # Zotero
-wget -qO- https://raw.githubusercontent.com/retorquere/zotero-deb/master/install.sh | bash
-apt update
-apt install zotero
+wget -qO- https://raw.githubusercontent.com/retorquere/zotero-pkg/master/install.sh | sudo bash
+sudo apt-get update
+sudo apt-get install -y zotero
 
 
-echo -e ${green}
-echo -e "====================================================================="
-echo -e "Installing flatpak dependencies"
-echo -e "====================================================================="
-echo -e ${normal}
+print_title "Installing flatpak dependencies"
 
 # flatpak packages
-flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-flatpak update
-flatpak install -y flathub com.stremio.Stremio
-flatpak install -y flathub org.libretro.RetroArch
-flatpak install -y flathub com.yacreader.YACReader
+flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak --user update
+flatpak --user install -y flathub com.stremio.Stremio
+flatpak --user install -y flathub org.libretro.RetroArch
+flatpak --user install -y flathub com.yacreader.YACReader
 
-
-read -r -p "¿Reboot now? [Y/n] " answer
-
-answer=${answer:-y}
-
-if [[ "$answer" =~ ^[yY]$ ]]; then
-    reboot
-else
-    echo "No reboot."
-fi
+ask_reboot sudo reboot

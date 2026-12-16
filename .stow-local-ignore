@@ -1,9 +1,10 @@
 __pycache__
 
-/.git
+\.git$
 /.github
 /.gitignore
 /README.md
+/\.stowrc$
 /requirements.txt
 /setup
 /tests
