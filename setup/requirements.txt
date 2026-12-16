@@ -36,6 +36,7 @@ pip
 pipx
 playerctl
 python3-pygments
+qalculate-gtk
 qpwgraph
 ranger
 rar

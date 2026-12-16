@@ -80,7 +80,9 @@ bindsym $mod+i exec ~/.config/i3/custom_dmenu.sh
 bindsym $mod+o exec ~/.config/i3/workspaces.sh
 
 # ! Binds
+for_window [class="(?i)^qalculate-gtk$"] floating enable, resize set 480 px 420 px, move position center
 bindsym $mod+F1 exec --no-startup-id ~/.config/i3/next_wallpaper.sh
+bindsym $mod+F5 exec --no-startup-id qalculate-gtk
 bindsym $mod+p exec $TERMINAL -e ranger
 bindsym $mod+n exec $SHELL -c nautilus
 
@@ -290,9 +292,6 @@ client.focused                 #000000 #ff9a00 #444444 #27a7d8
 
 # Take out windows name bars and set the width of the border color
 for_window [class="^.*"] border pixel 1
-
-# Suspension time
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
 # Latam keymap
 exec setxkbmap latam
