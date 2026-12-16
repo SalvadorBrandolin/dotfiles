@@ -1,3 +1,5 @@
+![wallpaper](wallpapers/dmc.jpg)
+
 ## Installing instructions
 ### Core installation
 **Warning** Both Stow steps permanently replace conflicting files, links and
@@ -53,6 +55,3 @@ chsh -s $(which zsh)
   - ZotMoov (https://github.com/wileyyugioh/zotmoov)
 - Clone personal repositories
 
-
-### Actual wallpaper
-![wallpaper](wallpapers/dmc.jpg)
