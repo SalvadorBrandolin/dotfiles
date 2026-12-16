@@ -28,8 +28,6 @@ export SHELL="/usr/bin/zsh"
 # =============================================================================
 # Paths
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
-export PATH="$PATH:/usr/local/include"
-export PATH="$PATH:/usr/include"
 export PATH="$PATH:/usr/bin"
 export PATH="$PATH:/usr/local/sbin"
 export PATH="$PATH:/usr/local/bin"
@@ -40,7 +38,7 @@ export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:$HOME/.local/kitty.app/bin"
 export PATH="$PATH:$HOME/.local/bin/tapenade/bin"
 
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}/usr/local/lib"
 
 # zsh
 export ZDOTDIR="$HOME/.config/shell/zsh"

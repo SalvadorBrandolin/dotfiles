@@ -2,5 +2,8 @@
 .config/shell/zsh/ohmyzsh/
 .local/share/nautilus/tags
 .local/share/nautilus/tracker2-migration-complete
+.config/shell/zsh/.zcompdump
 .config/shell/zsh/.zcompdump-*
+.config/shell/zsh/.shell.pre-oh-my-zsh
+.config/shell/zsh/.zshrc.pre-oh-my-zsh
 .config/shell/zsh/.zsh_history

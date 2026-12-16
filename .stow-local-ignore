@@ -10,3 +10,6 @@ __pycache__
 /tests
 /TODO.txt
 /wallpapers
+/\.config/shell/zsh/\.zcompdump(?:-.*)?$
+/\.config/shell/zsh/\.shell\.pre-oh-my-zsh$
+/\.config/shell/zsh/\.zshrc\.pre-oh-my-zsh$

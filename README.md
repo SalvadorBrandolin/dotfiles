@@ -45,8 +45,8 @@ chsh -s $(which zsh)
 ```
 
 ### By hand installation
-- vscode
-- OpenChrom
+- VScode
+- OpenChrome
 - Rclone
   - rclone bisync $REMOTE_PAPERS $LOCAL_PAPERS -P --resync --resync-mode path2
 - Zotero plugins
